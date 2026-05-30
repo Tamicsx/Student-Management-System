@@ -31,7 +31,7 @@ public class Controller {
 
     @FXML
     public void initialize() {
-        conn = DBConnection.connect();
+        conn = DBConnection.getConnection();
 
         // Populate ChoiceBox with enum values
         cbYear.getItems().setAll(YearLevel.values());
@@ -66,23 +66,33 @@ public class Controller {
 
     // ── Data loading ──────────────────────────────────────────────────────────
 
-    private void loadData() {
-        list.clear();
+
+    public void loadData() { // 👈 Change this from loadRecords to loadData
+        System.out.println("Fetching fresh data from Supabase...");
+
         try {
-            String query = "SELECT * FROM students ORDER BY id";
-            ResultSet rs  = conn.createStatement().executeQuery(query);
-            while (rs.next()) {
-                list.add(new Student(
-                        rs.getInt("id"),
-                        rs.getString("name"),
-                        rs.getString("course"),
-                        rs.getString("year_level")
-                ));
+            this.conn = DBConnection.getConnection();
+
+            if (this.conn != null) {
+                String query = "SELECT * FROM students;";
+                Statement stmt = this.conn.createStatement();
+                ResultSet rs = stmt.executeQuery(query);
+
+                // Clear your UI components here before reloading if needed
+                // e.g., studentTable.getItems().clear();
+
+                while (rs.next()) {
+                    int id = rs.getInt("student_id");
+                    String name = rs.getString("name");
+                    String year = rs.getString("year_level");
+                    String course = rs.getString("course");
+
+                    System.out.println("Found: " + name);
+                    // Your code to populate your JavaFX items goes here...
+                }
             }
-            table.setItems(list);
-        } catch (Exception e) {
-            showAlert(Alert.AlertType.ERROR, "Database Error",
-                    "Failed to load records: " + e.getMessage());
+        } catch (SQLException e) {
+            System.err.println("Failed to load records from database.");
             e.printStackTrace();
         }
     }
@@ -91,23 +101,26 @@ public class Controller {
 
     /** INSERT a new student record */
     @FXML
-    private void addStudent() {
-        if (!validateInput()) return;
-
+    private void addStudent() {  // 💡 This MUST match the FXML name exactly (no "handle" prefix)
         try {
-            String query = "INSERT INTO students(name, course, year_level) VALUES (?, ?, ?)";
-            PreparedStatement pst = conn.prepareStatement(query);
-            pst.setString(1, txtName.getText().trim());
-            pst.setString(2, txtCourse.getText().trim());
-            pst.setString(3, cbYear.getValue().toString());
-            pst.executeUpdate();
+            this.conn = DBConnection.getConnection();
 
-            loadData();
-            clearFields();
-            showAlert(Alert.AlertType.INFORMATION, "Success", "Student record added successfully.");
-        } catch (Exception e) {
-            showAlert(Alert.AlertType.ERROR, "Database Error",
-                    "Failed to add record: " + e.getMessage());
+            if (this.conn != null) {
+                String query = "INSERT INTO students (name, year_level, course) VALUES (?, ?, ?);";
+                PreparedStatement pstmt = this.conn.prepareStatement(query);
+
+                // Your textfield bindings...
+                // pstmt.setString(1, txtName.getText());
+                // pstmt.setString(2, txtYear.getText());
+                // pstmt.setString(3, txtCourse.getText());
+
+                pstmt.executeUpdate();
+                System.out.println("🎉 Record successfully added!");
+
+                loadData(); // Refresh table view
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Failed to add record.");
             e.printStackTrace();
         }
     }
