@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+    main.fxml  –  Student Management System
+    fx:controller must match the fully-qualified class name.
+-->
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.student.Controller"
+      spacing="14"
+      prefWidth="620"
+      style="-fx-background-color: #f0f2f5; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <!-- ── Title ─────────────────────────────────────────────────── -->
+    <Label text="Student Record Management System"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator/>
+
+    <!-- ── Input Form ─────────────────────────────────────────────── -->
+    <GridPane hgap="14" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="90"  prefWidth="90"  maxWidth="90"/>
+            <ColumnConstraints minWidth="200" prefWidth="490" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <!-- Name -->
+        <Label text="Name:"
+               style="-fx-font-weight: bold; -fx-text-fill: #555;"
+               GridPane.columnIndex="0" GridPane.rowIndex="0"
+               GridPane.valignment="CENTER"/>
+        <TextField fx:id="txtName"
+                   promptText="Enter student name"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <!-- Course -->
+        <Label text="Course:"
+               style="-fx-font-weight: bold; -fx-text-fill: #555;"
+               GridPane.columnIndex="0" GridPane.rowIndex="1"
+               GridPane.valignment="CENTER"/>
+        <TextField fx:id="txtCourse"
+                   promptText="Enter course (e.g. BSCS)"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <!-- Year Level -->
+        <Label text="Year Level:"
+               style="-fx-font-weight: bold; -fx-text-fill: #555;"
+               GridPane.columnIndex="0" GridPane.rowIndex="2"
+               GridPane.valignment="CENTER"/>
+        <ChoiceBox fx:id="cbYear"
+                   maxWidth="Infinity"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"
+                   GridPane.hgrow="ALWAYS"/>
+    </GridPane>
+
+    <!-- ── Action Buttons ─────────────────────────────────────────── -->
+    <HBox spacing="10">
+        <Button text="➕  Add"
+                onAction="#addStudent"
+                prefWidth="120"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;"/>
+
+        <Button text="✏️  Update"
+                onAction="#updateStudent"
+                prefWidth="120"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;"/>
+
+        <Button text="🗑️  Delete"
+                onAction="#deleteStudent"
+                prefWidth="120"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;"/>
+
+        <Button text="🔄  Clear"
+                onAction="#clearFields"
+                prefWidth="120"
+                style="-fx-background-color: #7f8c8d; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- ── TableView ──────────────────────────────────────────────── -->
+    <Label text="Student Records"
+           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+
+    <TableView fx:id="table" prefHeight="320" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"         prefWidth="55"  style="-fx-alignment: CENTER;"/>
+            <TableColumn fx:id="colName"   text="Name"       prefWidth="185"/>
+            <TableColumn fx:id="colCourse" text="Course"     prefWidth="155"/>
+            <TableColumn fx:id="colYear"   text="Year Level" prefWidth="110" style="-fx-alignment: CENTER;"/>
+        </columns>
+        <placeholder>
+            <Label text="No student records found. Add one above!"
+                   style="-fx-text-fill: #aaa; -fx-font-style: italic;"/>
+        </placeholder>
+    </TableView>
+
+</VBox>
